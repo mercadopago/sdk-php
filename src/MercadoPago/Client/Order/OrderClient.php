@@ -9,6 +9,7 @@ use MercadoPago\Resources\OrderSearch;
 use MercadoPago\MercadoPagoConfig;
 use MercadoPago\Net\HttpMethod;
 use MercadoPago\Net\MPHttpClient;
+use MercadoPago\Net\MPResponse;
 use MercadoPago\Net\MPSearchRequest;
 use MercadoPago\Serialization\Serializer;
 
@@ -160,6 +161,28 @@ final class OrderClient extends MercadoPagoClient
         $result = Serializer::deserializeFromJson(Order::class, $response->getContent());
         $result->setResponse($response);
         return $result;
+    }
+
+    /**
+     * Simulates a final status for a Point test order created with test credentials.
+     *
+     * Only available for Point test orders; does not interact with the terminal.
+     * A successful simulation returns HTTP 204 with no response body.
+     *
+     * @param string $order_id Unique identifier of the Point test order.
+     * @param array<string,mixed> $request Status to simulate and optional status_detail, payment_method_id, payment_method_type, or installments.
+     * @param RequestOptions|null $request_options Per-request configuration overrides.
+     * @return MPResponse Raw API response (204 with no content on success).
+     * @throws \MercadoPago\Exceptions\MPApiException When the API returns a non-2xx status code.
+     * @throws \Exception On transport-level errors.
+     */
+    public function simulateStatus(
+        string $order_id,
+        array $request,
+        ?RequestOptions $request_options = null
+    ): MPResponse {
+        $path = sprintf(self::URL_WITH_ID . '/events', rawurlencode($order_id));
+        return parent::send($path, HttpMethod::POST, json_encode($request), null, $request_options);
     }
 
     /**
