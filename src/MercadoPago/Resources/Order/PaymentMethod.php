@@ -74,6 +74,9 @@ class PaymentMethod
     /** 3D Secure and other transaction security details. Maps to {@see TransactionSecurity}. */
     public array|object|null $transaction_security;
 
+    /** Amount charged for each installment. */
+    public ?string $installment_amount = null;
+
     private $map = [
         "transaction_security" => "MercadoPago\Resources\Order\TransactionSecurity",
     ];

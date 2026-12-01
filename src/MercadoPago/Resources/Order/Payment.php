@@ -71,6 +71,21 @@ class Payment
     /** Discounts applied to this specific payment. Each element maps to {@see PaymentDiscount}. */
     public ?array $discounts;
 
+    /** Amount confirmed by the payment processor. */
+    public ?string $confirmed_amount = null;
+
+    /** Authorization code returned by the payment processor. */
+    public ?string $authorization_code = null;
+
+    /** Tip amount collected with a Point payment. */
+    public ?string $tip_amount = null;
+
+    /** Tax amount applied to the payment. */
+    public ?string $taxes_amount = null;
+
+    /** Card metadata, including cardholder and identification details. */
+    public ?array $card = null;
+
     private $map = [
         "payment_method" => "MercadoPago\Resources\Order\PaymentMethod",
         "attempts" => "MercadoPago\Resources\Order\Attempt",

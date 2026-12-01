@@ -29,7 +29,7 @@ final class OrderStatusSimulationTest extends BaseClient
             }));
         $mock_http_request->expects($this->once())->method('execute')->willReturn('');
         $mock_http_request->method('getInfo')->willReturnCallback(
-            fn ($option) => $option === CURLINFO_HTTP_CODE ? 204 : null
+            fn($option) => $option === CURLINFO_HTTP_CODE ? 204 : null
         );
         $mock_http_request->expects($this->once())->method('close');
 
@@ -60,6 +60,7 @@ final class OrderStatusSimulationTest extends BaseClient
         $this->assertContains($idempotency_header, $captured_options[CURLOPT_HTTPHEADER]);
         $this->assertInstanceOf(MPResponse::class, $response);
         $this->assertSame(204, $response->getStatusCode());
+        $this->assertNull($response->getContent());
     }
 
     public function testSimulateStatusForEncodedOrderIdWithEmptyResponse(): void
@@ -100,5 +101,6 @@ final class OrderStatusSimulationTest extends BaseClient
         $this->assertContains($idempotency_header, $captured_options[CURLOPT_HTTPHEADER]);
         $this->assertInstanceOf(MPResponse::class, $response);
         $this->assertSame(204, $response->getStatusCode());
+        $this->assertNull($response->getContent());
     }
 }

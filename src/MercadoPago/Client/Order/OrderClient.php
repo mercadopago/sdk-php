@@ -41,6 +41,10 @@ final class OrderClient extends MercadoPagoClient
     /**
      * Creates a new order.
      *
+     * Split 1:N requests require receiver_id, receiver_type (owner or partner),
+     * and amount in each splits entry; description is optional.
+     * Non-split orders omit splits entirely. The API validates the supplied array.
+     *
      * @param array<string,mixed> $request Order data (type, total_amount, external_reference, payer, transactions, items, etc.).
      * @param RequestOptions|null $request_options Per-request configuration overrides.
      * @return Order The created order resource.
@@ -141,7 +145,11 @@ final class OrderClient extends MercadoPagoClient
      * Refunds an order (total or partial).
      *
      * Pass null for the request to perform a total refund of the entire order amount.
-     * For partial refunds, provide an array with the desired refund details (e.g., transactions to refund).
+     * For Checkout API/Point partial refunds, use a transactions array, e.g.
+     * ['transactions' => [['id' => 'PAY-123', 'amount' => '25.00']]].
+     * Split 1:N refunds use splits entries with receiver_id and optional amount;
+     * Checkout Pro split refunds use integer user_id and optional amount.
+     * The supplied array is forwarded unchanged.
      *
      * @param string $order_id Unique identifier of the order to refund.
      * @param array<string,mixed>|null $request Refund data for partial refunds, or null for a total refund.
