@@ -17,16 +17,15 @@ class MPResponse
     public function __construct(
         private int $status_code,
         private ?array $content
-    ) {
-    }
+    ) {}
 
     public function getStatusCode(): int
     {
         return $this->status_code;
     }
 
-    /** @return array<string,mixed> Decoded JSON body. */
-    public function getContent(): array
+    /** @return array<string,mixed>|null Decoded JSON body, or null for an empty response. */
+    public function getContent(): ?array
     {
         return $this->content;
     }

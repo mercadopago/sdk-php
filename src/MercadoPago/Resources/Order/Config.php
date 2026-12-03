@@ -31,6 +31,18 @@ class Config
     /** Online checkout configuration (redirect URLs, security). Maps to {@see OnlineConfig}. */
     public array|object|null $online;
 
+    /** Split allocation rules, including amount_type (fixed or percentage). */
+    public ?array $split_rules = null;
+
+    /** Point configuration, including terminal_id and print_on_terminal. */
+    public ?array $point = null;
+
+    /** QR configuration, including external_pos_id and mode. */
+    public ?array $qr = null;
+
+    /** Location configuration, including state_id. */
+    public ?array $location = null;
+
     private $map = [
         "payment_method" => "MercadoPago\Resources\Order\PaymentMethodConfig",
         "online" => "MercadoPago\Resources\Order\OnlineConfig",

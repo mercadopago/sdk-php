@@ -114,6 +114,9 @@ class Order extends MPResource
     /** Type-specific response data (e.g., QR code for QR-based orders). Maps to {@see TypeResponse}. */
     public array|object|null $type_response;
 
+    /** Split 1:N receivers, including receiver_id, receiver_type, amount, and description. */
+    public ?array $splits = null;
+
     private $map = [
         "transactions" => "MercadoPago\Resources\Order\Transactions",
         "items" => "MercadoPago\Resources\Order\Items",

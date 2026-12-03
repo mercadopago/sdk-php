@@ -31,6 +31,9 @@ class Transactions extends MPResource
     /** Chargebacks filed against this order's payments. Each element maps to {@see Chargeback}. */
     public ?array $chargebacks;
 
+    /** QR cash-out transactions, including id, amount, status, and additional_info. */
+    public ?array $cash_outs = null;
+
     private $map = [
         "payments" => "MercadoPago\Resources\Order\Payment",
         "refunds" => "MercadoPago\Resources\Order\Refund",

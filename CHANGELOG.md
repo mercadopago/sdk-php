@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 This project follows Keep a Changelog and Semantic Versioning.
 
+## [3.17.0] - 2026-12-01
+
+### Added
+- **Point integration tests**: add `OrderClient::simulateStatus()` for the Orders events endpoint, including per-request options and encoded order IDs.
+- **Orders response fields**: preserve Split 1:N receivers, split rules, Point/QR/location configuration, cash-out transactions, payment confirmation and authorization data, tips, taxes, card metadata, installment amounts, and address country.
+
+### Fixed
+- Allow `MPResponse::getContent()` to return `null` for empty responses such as HTTP 204.
+- Clarify required Split 1:N fields and product-specific Orders refund payloads.
+
 ## [3.16.1] - 2026-11-13
 
 ### Fixed

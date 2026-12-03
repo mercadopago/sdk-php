@@ -47,8 +47,11 @@ class Address
     /** @var City|array|null City information associated with this address. */
     public array|object|null $city;
 
+    /** Country associated with the address. */
+    public ?string $country = null;
+
     private $map = [
-        "city" => "MercadoPago\Resources\Common\City"
+        "city" => "MercadoPago\Resources\Common\City",
     ];
 
     /**
