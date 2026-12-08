@@ -10,7 +10,7 @@ The result is unknown, not necessarily failed. Query by resource ID or external 
 
 ## A custom header is missing
 
-`setCustomHeaders()` expects a list such as `['X-Idempotency-Key: value']`. An associative array like `['X-Idempotency-Key' => 'value']` does not match the SDK format.
+`setCustomHeaders()` accepts a list such as `['X-Idempotency-Key: value']` and, since 3.18.0, an associative array such as `['X-Idempotency-Key' => 'value']`. In versions up to 3.17.0, associative arrays were sent as malformed header lines, so use the list format there. For credential-on-file payments, also confirm that `X-Expand-Response-Nodes: gateway.reference` is sent; without it, `expanded.gateway.reference` is not returned.
 
 ## Webhook validation fails
 

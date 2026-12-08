@@ -57,10 +57,24 @@ class TransactionData
     /** @var TransactionDataReference|array|null Reference to the original stored-credential transaction. */
     public array|object|null $reference;
 
+    /** Merchant subscription identifier for recurring CREDENTIAL_ON_FILE charges. */
+    public ?string $subscription_id = null;
+
+    /** @var SubscriptionSequence|array|null Position of this charge within the subscription. */
+    public array|object|null $subscription_sequence = null;
+
+    /** @var InvoicePeriod|array|null Billing period covered by this recurring charge. */
+    public array|object|null $invoice_period = null;
+
+    /** Billing date of this recurring charge (e.g. "2026-02-25"). */
+    public ?string $billing_date = null;
+
     private $map = [
         "bank_info" => "MercadoPago\Resources\Payment\BankInfo",
         "reference" => "MercadoPago\Resources\Payment\TransactionDataReference",
         "network_data" => "MercadoPago\Resources\Payment\NetworkData",
+        "subscription_sequence" => "MercadoPago\Resources\Payment\SubscriptionSequence",
+        "invoice_period" => "MercadoPago\Resources\Payment\InvoicePeriod",
     ];
 
     /**
