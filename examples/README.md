@@ -24,6 +24,7 @@ Install dependencies with Composer before running an example. For production use
 |---|---|---|
 | Create a hosted checkout | Preferences API | [`Preference/`](Preference/) |
 | Create a payment | Payments API | [`Payment/`](Payment/) |
+| Charge a stored card (credential on file) | Payments API | [`CreateCredentialOnFileCustomerInitiated.php`](Payment/CreateCredentialOnFileCustomerInitiated.php) · [`CreateCredentialOnFileRecurring.php`](Payment/CreateCredentialOnFileRecurring.php) · [`CreateCredentialOnFileUnscheduled.php`](Payment/CreateCredentialOnFileUnscheduled.php) |
 | Search chargebacks | Chargebacks API | [`Chargeback/`](Chargeback/) |
 | Refund a disbursement | Advanced Payments API | [`DisbursementRefund/`](DisbursementRefund/) |
 
