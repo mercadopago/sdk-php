@@ -48,6 +48,12 @@ final class PaymentCredentialOnFileUnitTest extends TestCase
         $this->assertSame('Io20sTh_QtWjHMkJ047gmw', $reference->network_transaction_link_id);
     }
 
+    public function testExpandedGatewayReferenceHasNoNetworkData(): void
+    {
+        $this->assertFalse(property_exists(ExpandedGatewayReference::class, 'network_data'));
+        $this->assertArrayNotHasKey('network_data', (new ExpandedGatewayReference())->getMap());
+    }
+
     public function testVisaPayloadWithoutLinkIdLeavesItNull(): void
     {
         $this->http_client->respondWith([

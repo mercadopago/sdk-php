@@ -15,8 +15,8 @@ This project follows Keep a Changelog and Semantic Versioning.
 ### Fixed
 - `RequestOptions::setCustomHeaders()` now accepts `name => value` pairs as documented, in addition to `"Name: value"` lines. Previously a map was sent as malformed header lines (only the value) and a mapped `X-Idempotency-Key` raised a `TypeError`. Name => value entries containing line breaks are rejected with `InvalidArgumentException`.
 
-### Deprecated
-- `ExpandedGatewayReference::$network_data`: the API does not return `network_data` inside `expanded.gateway.reference`. Use `network_transaction_id` and `network_transaction_link_id`.
+### Removed
+- `ExpandedGatewayReference::$network_data`: the Payments API never returns `network_data` inside `expanded.gateway.reference`, so this property was always `null`. Breaking only for code that reads this property; there is no runtime value change. Read `network_transaction_id` and `network_transaction_link_id` instead. `point_of_interaction.transaction_data.network_data` (request) and `forward_data` are unchanged.
 
 ## [3.17.0] - 2026-12-01
 
