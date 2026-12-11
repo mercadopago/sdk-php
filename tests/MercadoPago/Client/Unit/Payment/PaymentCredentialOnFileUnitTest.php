@@ -10,6 +10,7 @@ use MercadoPago\Net\MPRequest;
 use MercadoPago\Net\MPResponse;
 use MercadoPago\Resources\Payment\ExpandedGatewayReference;
 use MercadoPago\Resources\Payment\InvoicePeriod;
+use MercadoPago\Resources\Payment\Location;
 use MercadoPago\Resources\Payment\NetworkData;
 use MercadoPago\Resources\Payment\SubscriptionSequence;
 use MercadoPago\Resources\Payment\TransactionData;
@@ -115,6 +116,56 @@ final class PaymentCredentialOnFileUnitTest extends TestCase
         $this->assertSame(1, $data->invoice_period->period);
         $this->assertSame('monthly', $data->invoice_period->type);
         $this->assertSame('2026-02-25', $data->billing_date);
+    }
+
+    public function testPointOfInteractionLocationIsMapped(): void
+    {
+        $this->http_client->respondWith([
+            'id' => 8,
+            'point_of_interaction' => [
+                'type' => 'CREDENTIAL_ON_FILE',
+                'sub_type' => 'unscheduled',
+                'location' => ['state_id' => 'MX-DIF', 'source' => 'collector'],
+            ],
+        ]);
+
+        $payment = (new PaymentClient())->get(8);
+
+        $location = $payment->point_of_interaction->location;
+        $this->assertInstanceOf(Location::class, $location);
+        $this->assertSame('MX-DIF', $location->state_id);
+        $this->assertSame('collector', $location->source);
+    }
+
+    public function testPointOfInteractionWithoutLocationLeavesItNull(): void
+    {
+        $this->http_client->respondWith([
+            'id' => 9,
+            'point_of_interaction' => ['type' => 'CREDENTIAL_ON_FILE', 'sub_type' => 'recurring'],
+        ]);
+
+        $payment = (new PaymentClient())->get(9);
+
+        $this->assertNull($payment->point_of_interaction->location ?? null);
+    }
+
+    public function testRequestLocationIsSentUnchanged(): void
+    {
+        $this->http_client->respondWith(['id' => 10]);
+        $location = ['state_id' => 'AR-B', 'source' => 'payer'];
+
+        (new PaymentClient())->create([
+            'transaction_amount' => 10,
+            'point_of_interaction' => [
+                'type' => 'CREDENTIAL_ON_FILE',
+                'sub_type' => 'recurring',
+                'location' => $location,
+                'transaction_data' => ['first_transaction' => false],
+            ],
+        ]);
+
+        $body = json_decode($this->http_client->lastRequest()->getPayload(), true);
+        $this->assertSame($location, $body['point_of_interaction']['location']);
     }
 
     public function testAssociativeCustomHeadersAreSentAsHeaderLines(): void

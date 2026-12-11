@@ -47,6 +47,8 @@ try {
         "point_of_interaction" => [
             "type" => "CREDENTIAL_ON_FILE",
             "sub_type" => "unscheduled",
+            // Optional: send only when your tax setup needs the state or province of the charge.
+            // "location" => ["state_id" => "<STATE_ID>", "source" => "collector"],
             "transaction_data" => [
                 "first_transaction" => false,
                 "storage" => "stored",

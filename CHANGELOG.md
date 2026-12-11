@@ -9,6 +9,7 @@ This project follows Keep a Changelog and Semantic Versioning.
 ### Added
 - **Credential-on-file network identifiers**: `ExpandedGatewayReference::$network_transaction_link_id` keeps the Mastercard link id returned in `expanded.gateway.reference` when the request sends `X-Expand-Response-Nodes: gateway.reference`.
 - **Credential-on-file subscription fields**: `TransactionData` now keeps `subscription_id`, `subscription_sequence` (`SubscriptionSequence`), `invoice_period` (`InvoicePeriod`), and `billing_date`.
+- **Point of interaction location**: `PointOfInteraction::$location` (`Location`, with `state_id` and `source`) keeps the optional state or province returned for tax classification. Requests already pass `point_of_interaction.location` through unchanged.
 - **Examples**: customer-initiated, recurring, and unscheduled credential-on-file payments in `examples/Payment/`.
 - **Release check**: a unit test keeps the CHANGELOG release, `MercadoPagoConfig::$CURRENT_VERSION`, `composer.json`, the Packagist badge, and the README install command in sync.
 
