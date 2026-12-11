@@ -27,9 +27,13 @@ class PointOfInteraction
     /** @var TransactionData|array|null Transaction data generated at the point of interaction (e.g. QR content, ticket URL). */
     public array|object|null $transaction_data;
 
+    /** @var Location|array|null Location (state_id, source) informed for tax classification. */
+    public array|object|null $location;
+
     private $map = [
         "application_data" => "MercadoPago\Resources\Payment\ApplicationData",
         "transaction_data" => "MercadoPago\Resources\Payment\TransactionData",
+        "location" => "MercadoPago\Resources\Payment\Location",
     ];
 
     /**

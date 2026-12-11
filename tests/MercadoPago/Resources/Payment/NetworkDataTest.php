@@ -18,10 +18,11 @@ final class NetworkDataTest extends TestCase
         $this->assertArrayNotHasKey('network_data', $pointOfInteraction->getMap());
     }
 
-    public function testExpandedGatewayReferenceMapsNetworkData(): void
+    public function testExpandedGatewayReferenceExposesFlatNetworkIds(): void
     {
-        $reference = new ExpandedGatewayReference();
-
-        $this->assertSame('MercadoPago\\Resources\\Payment\\NetworkData', $reference->getMap()['network_data']);
+        $this->assertTrue(property_exists(ExpandedGatewayReference::class, 'network_transaction_id'));
+        $this->assertTrue(property_exists(ExpandedGatewayReference::class, 'network_transaction_link_id'));
+        $this->assertFalse(property_exists(ExpandedGatewayReference::class, 'network_data'));
+        $this->assertArrayNotHasKey('network_data', (new ExpandedGatewayReference())->getMap());
     }
 }

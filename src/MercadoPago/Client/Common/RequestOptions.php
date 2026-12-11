@@ -18,16 +18,16 @@ namespace MercadoPago\Client\Common;
 class RequestOptions
 {
     /** Default maximum number of retry attempts for retryable status codes. */
-    const DEFAULT_MAX_RETRIES = 3;
+    public const DEFAULT_MAX_RETRIES = 3;
 
     /** Default connection timeout in milliseconds (60 seconds). */
-    const DEFAULT_TIMEOUT_MS = 60000;
+    public const DEFAULT_TIMEOUT_MS = 60000;
 
     /** Default maximum delay between retries in milliseconds (30 seconds). */
-    const DEFAULT_MAX_DELAY_MS = 30000;
+    public const DEFAULT_MAX_DELAY_MS = 30000;
 
     /** Default HTTP status codes that trigger a retry. */
-    const DEFAULT_RETRY_ON = [429, 500, 502, 503, 504];
+    public const DEFAULT_RETRY_ON = [429, 500, 502, 503, 504];
 
     /** @var int|null Maximum retries; null = use MercadoPagoConfig global. */
     private ?int $max_retries = null;
@@ -50,21 +50,21 @@ class RequestOptions
     /**
      * @param string|null $access_token     OAuth Bearer token override. Falls back to {@see \MercadoPago\MercadoPagoConfig::getAccessToken()}.
      * @param int|null    $connection_timeout Timeout in milliseconds override. Falls back to global config.
-     * @param array<string,string>|null $custom_headers Additional HTTP headers merged into the request.
+     * @param array<int|string,string>|null $custom_headers Additional HTTP headers merged into the request,
+     *        as "Name: value" lines and/or name => value pairs (see {@see setCustomHeaders()}).
      */
     public function __construct(
         private ?string $access_token = null,
-        private  ?int $connection_timeout = null,
-        private  ?array $custom_headers = null
-    ) {
-    }
+        private ?int $connection_timeout = null,
+        private ?array $custom_headers = null
+    ) {}
 
     /**
      * Returns the per-request access token override.
      *
      * @return string|null OAuth Bearer token, or null to use the global default.
      */
-    public function getAccessToken(): string | null
+    public function getAccessToken(): ?string
     {
         return $this->access_token;
     }
@@ -80,7 +80,7 @@ class RequestOptions
     }
 
     /** @return int|null Timeout in milliseconds. */
-    public function getConnectionTimeout(): int | null
+    public function getConnectionTimeout(): ?int
     {
         return $this->connection_timeout;
     }
@@ -91,19 +91,36 @@ class RequestOptions
         $this->connection_timeout = $connection_timeout;
     }
 
-    /** @return array<string,string>|null */
-    public function getCustomHeaders(): array | null
+    /** @return array<int|string,string>|null Custom headers exactly as provided. */
+    public function getCustomHeaders(): ?array
     {
         return $this->custom_headers;
     }
 
-    /** @param array<string,string> $custom_headers Key-value pairs of HTTP headers. */
+    /**
+     * Sets additional HTTP headers for this request.
+     *
+     * Both formats are accepted, and may be combined in the same array:
+     *
+     * ```php
+     * $options->setCustomHeaders(["X-Idempotency-Key: <UNIQUE_VALUE>"]);          // "Name: value" lines
+     * $options->setCustomHeaders(["X-Expand-Response-Nodes" => "gateway.reference"]); // name => value pairs
+     * ```
+     *
+     * Name => value pairs are converted to "Name: value" lines when the request is built;
+     * names must be non-empty without ':' or line breaks and values must not contain line breaks.
+     *
+     * @param array<int|string,string> $custom_headers
+     */
     public function setCustomHeaders(array $custom_headers): void
     {
         $this->custom_headers = $custom_headers;
     }
 
-    public function getMaxRetries(): ?int { return $this->max_retries; }
+    public function getMaxRetries(): ?int
+    {
+        return $this->max_retries;
+    }
 
     /** @throws \InvalidArgumentException if $v is negative */
     public function setMaxRetries(int $v): void
@@ -115,7 +132,10 @@ class RequestOptions
     }
 
     /** @return array<int>|null */
-    public function getRetryOn(): ?array { return $this->retry_on; }
+    public function getRetryOn(): ?array
+    {
+        return $this->retry_on;
+    }
 
     /** @param array<int> $codes
      * @throws \InvalidArgumentException if any code is outside 100-599 */
@@ -129,7 +149,10 @@ class RequestOptions
         $this->retry_on = $codes;
     }
 
-    public function getInitialDelayMs(): ?int { return $this->initial_delay_ms; }
+    public function getInitialDelayMs(): ?int
+    {
+        return $this->initial_delay_ms;
+    }
 
     /** @throws \InvalidArgumentException if $v is negative */
     public function setInitialDelayMs(int $v): void
@@ -140,7 +163,10 @@ class RequestOptions
         $this->initial_delay_ms = $v;
     }
 
-    public function getMaxDelayMs(): ?int { return $this->max_delay_ms; }
+    public function getMaxDelayMs(): ?int
+    {
+        return $this->max_delay_ms;
+    }
 
     /** @throws \InvalidArgumentException if $v is negative */
     public function setMaxDelayMs(int $v): void
@@ -151,13 +177,25 @@ class RequestOptions
         $this->max_delay_ms = $v;
     }
 
-    public function getJitter(): ?bool { return $this->jitter; }
+    public function getJitter(): ?bool
+    {
+        return $this->jitter;
+    }
 
-    public function setJitter(bool $v): void { $this->jitter = $v; }
+    public function setJitter(bool $v): void
+    {
+        $this->jitter = $v;
+    }
 
     /** @return callable|null */
-    public function getOnRetry() { return $this->on_retry; }
+    public function getOnRetry()
+    {
+        return $this->on_retry;
+    }
 
     /** @param callable $callback function(int $attempt, \Throwable $error): void */
-    public function setOnRetry(callable $callback): void { $this->on_retry = $callback; }
+    public function setOnRetry(callable $callback): void
+    {
+        $this->on_retry = $callback;
+    }
 }
